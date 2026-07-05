@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nudgycore"
+version = "0.1.0"
+description = "NudgyBot — desktop companion robot core library"
+readme = "../README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "NudgyBot Team"}]
+
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "mediapipe>=0.10",
+    "Pillow>=10.0",
+    "openai>=1.0",
+    "requests>=2.28",
+    "pyyaml>=6.0",
+    "sounddevice>=0.4",
+]
+
+[project.optional-dependencies]
+pi = [
+    "spidev",
+    "gpiod>=2.0",
+]
+dev = [
+    "pytest>=7.4",
+    "mypy>=1.5",
+    "ruff>=0.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
