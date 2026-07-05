@@ -20,15 +20,15 @@ CANVAS_W = 280
 CANVAS_H = 240
 
 # Eye parameters
-LEFT_EYE_CX  = 100
-RIGHT_EYE_CX = 180
-EYE_CY       = 90
-EYE_RADIUS   = 15
-PUPIL_RADIUS = 5
+LEFT_EYE_CX  = 90
+RIGHT_EYE_CX = 190
+EYE_CY       = 85
+EYE_RADIUS   = 20
+PUPIL_RADIUS = 7
 
 # Mouth parameters
 MOUTH_CX = 140
-MOUTH_CY = 160
+MOUTH_CY = 165
 
 # ── Color scheme ──────────────────────────────────────────────────────
 
@@ -96,18 +96,18 @@ def _draw_heart(
 
 def _draw_smile(draw: ImageDraw.Draw, mouth_cx: int, mouth_cy: int) -> None:
     """Draw a smiling mouth arc (convex upward)."""
-    w, h = 50, 24
+    w, h = 64, 30
     draw.arc(
         [mouth_cx - w // 2, mouth_cy - h // 2, mouth_cx + w // 2, mouth_cy + h // 2],
         start=0, end=180,
         fill=_COLOR_MOUTH,
-        width=3,
+        width=4,
     )
 
 
 def _draw_open_mouth(draw: ImageDraw.Draw, mouth_cx: int, mouth_cy: int) -> None:
     """Draw a surprised O-shaped mouth."""
-    r = 18
+    r = 24
     draw.ellipse(
         [mouth_cx - r, mouth_cy - r // 2, mouth_cx + r, mouth_cy + r // 2],
         fill=_COLOR_MOUTH,
@@ -190,11 +190,11 @@ class Expressions:
         _draw_eyeball_pupil(draw, RIGHT_EYE_CX, EYE_CY, EYE_RADIUS, PUPIL_RADIUS, dx, 0)
 
         # Subtle O mouth
-        r = 6
+        r = 8
         draw.ellipse(
             [MOUTH_CX - r, MOUTH_CY - r, MOUTH_CX + r, MOUTH_CY + r],
             outline=_COLOR_MOUTH,
-            width=2,
+            width=3,
         )
         return img
 
@@ -203,8 +203,8 @@ class Expressions:
         img = self._blank()
         draw = ImageDraw.Draw(img)
 
-        big_eye_r = EYE_RADIUS + 6  # 21
-        big_pupil_r = PUPIL_RADIUS + 1  # 6
+        big_eye_r = EYE_RADIUS + 8  # 28
+        big_pupil_r = PUPIL_RADIUS + 2  # 9
 
         _draw_eyeball_pupil(draw, LEFT_EYE_CX, EYE_CY, big_eye_r, big_pupil_r)
         _draw_eyeball_pupil(draw, RIGHT_EYE_CX, EYE_CY, big_eye_r, big_pupil_r)
@@ -220,13 +220,13 @@ class Expressions:
         _draw_half_closed_eye(draw, RIGHT_EYE_CX, EYE_CY, EYE_RADIUS)
 
         # Droopy mouth (concave upward = sad arc)
-        w, h = 40, 20
+        w, h = 52, 26
         draw.arc(
             [MOUTH_CX - w // 2, MOUTH_CY + 4,
              MOUTH_CX + w // 2, MOUTH_CY + h + 4],
             start=180, end=360,
             fill=_COLOR_MOUTH,
-            width=3,
+            width=4,
         )
         return img
 
@@ -236,12 +236,12 @@ class Expressions:
         draw = ImageDraw.Draw(img)
 
         # Eyes looking up-right
-        dx, dy = 4, -4
+        dx, dy = 5, -5
         _draw_eyeball_pupil(draw, LEFT_EYE_CX, EYE_CY, EYE_RADIUS, PUPIL_RADIUS, dx, dy)
         _draw_eyeball_pupil(draw, RIGHT_EYE_CX, EYE_CY, EYE_RADIUS, PUPIL_RADIUS, dx, dy)
 
         # Pursed mouth (small squished ellipse)
-        mouth_rx, mouth_ry = 10, 4
+        mouth_rx, mouth_ry = 13, 5
         draw.ellipse(
             [MOUTH_CX - mouth_rx, MOUTH_CY - mouth_ry,
              MOUTH_CX + mouth_rx, MOUTH_CY + mouth_ry],
@@ -268,12 +268,12 @@ class Expressions:
         _draw_eyeball_pupil(draw, RIGHT_EYE_CX, EYE_CY, EYE_RADIUS, PUPIL_RADIUS)
 
         # Straight-line mouth
-        line_w = 36
+        line_w = 48
         y = MOUTH_CY
         draw.line(
             [MOUTH_CX - line_w // 2, y, MOUTH_CX + line_w // 2, y],
             fill=_COLOR_MOUTH,
-            width=3,
+            width=4,
         )
         return img
 
@@ -291,4 +291,4 @@ class Expressions:
         else:
             # Closed eye: horizontal line
             x0, x1 = cx - r, cx + r
-            draw.line([x0, cy, x1, cy], fill=_COLOR_WHITE, width=3)
+            draw.line([x0, cy, x1, cy], fill=_COLOR_WHITE, width=4)
